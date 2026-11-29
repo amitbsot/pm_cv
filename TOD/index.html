@@ -1,29 +1,73 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
-  <title>Truth or Dare</title>
-  <link rel="stylesheet" href="style.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Truth or Dare</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
+
 <body>
-  <header>
-    <h1>Truth or Dare</h1>
-  </header>
 
-  <main>
-    
-    <div class="output">
-      <p id="question-output"></p>
+    <div class="background-overlay"></div>
+
+    <div class="app-container">
+
+        <header>
+            <div class="subtitle">THE ULTIMATE GAME</div>
+            <h1>TRUTH <span>OR</span> DARE</h1>
+            <div class="header-line"></div>
+        </header>
+
+        <main>
+
+            <div class="game-card">
+
+                <div class="card-top">
+                    <span class="live-indicator"></span>
+                    <span id="category-label">READY TO PLAY?</span>
+                </div>
+
+                <div class="question-container">
+                    <div class="question-icon">✦</div>
+                    <p id="question-output">
+                        Are you ready?
+                    </p>
+                </div>
+
+                <div class="card-bottom">
+                    <span id="question-counter">LET'S BEGIN</span>
+                </div>
+
+            </div>
+
+            <div class="buttons">
+
+                <button id="truth-button" class="game-button truth">
+                    <span class="button-icon">◈</span>
+                    <span>TRUTH</span>
+                </button>
+
+                <button id="dare-button" class="game-button dare">
+                    <span class="button-icon">✦</span>
+                    <span>DARE</span>
+                </button>
+
+            </div>
+
+            <button id="new-game-button" class="new-game">
+                ↻ NEW GAME
+            </button>
+
+        </main>
+
+        <footer>
+            MAKE YOUR MOVE
+        </footer>
+
     </div>
 
-    <div class="buttons">
-        <button id="truth-button">Truth</button>
-        <button id="dare-button">Dare</button>
-    </div>
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
 
-</main>
-
-  <script src="script.js"></script>
 </body>
 </html>
